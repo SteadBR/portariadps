@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Portaria - Fórum (HTML)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f5;
+            color: #333;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #1a252f;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .form-section {
+            background-color: #f9fbfd;
+            border: 1px solid #e1e8ed;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        .form-section-title {
+            font-size: 14px;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-weight: bold;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 5px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+        .maiusculo {
+            text-transform: uppercase;
+        }
+        .capitalizado {
+            text-transform: capitalize;
+        }
+        input[type="text"], input[type="date"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        textarea {
+            resize: vertical;
+        }
+        
+        /* Estilos do Editor Visual */
+        .rich-editor {
+            width: 100%;
+            min-height: 60px;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            background-color: white;
+            overflow-y: auto;
+            outline: none;
+            line-height: 1.5;
+        }
+        .rich-editor:focus {
+            border-color: #2980b9;
+        }
+        .rich-editor:empty:before {
+            content: attr(data-placeholder);
+            color: #7f8c8d;
+            pointer-events: none;
+            display: block;
+        }
+
+        /* Botões */
+        button {
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #1f6391;
+        }
+        .btn-adicionar {
+            background-color: #7f8c8d;
+            padding: 10px;
+            font-size: 14px;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .btn-adicionar:hover {
+            background-color: #636e72;
+        }
+        .btn-remover {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            font-size: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 5px;
+            float: right;
+            width: auto;
+        }
+        .btn-remover:hover {
+            background-color: #c0392b;
+        }
+        .clear { clear: both; }
+
+        /* Barra de Formatação */
+        .toolbar-formatacao {
+            margin-bottom: 5px;
+            background: #ecf0f1;
+            padding: 5px;
+            border-radius: 4px;
+            border: 1px solid #bdc3c7;
+            display: inline-block;
+        }
+        .btn-format {
+            background-color: white;
+            color: #2c3e50;
+            border: 1px solid #bdc3c7;
+            padding: 4px 10px;
+            margin-right: 2px;
+            margin-top: 0;
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 14px;
+            width: auto;
+        }
+        .btn-format:hover {
+            background-color: #e0e6ed;
+        }
+
+        .resultado-container {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px dashed #bdc3c7;
+        }
+        .btn-copiar {
+            background-color: #27ae60;
+        }
+        .btn-copiar:hover {
+            background-color: #1e8449;
+        }
+        .preview-img {
+            display: block;
+            margin: 0 auto 15px auto;
+            max-width: 100px;
+        }
+        .artigo-item {
+            background: #fff;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        .info-automatica {
+            font-size: 13px;
+            color: #c0392b;
+            background: #fadbd8;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+        .dica-texto {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 4px;
+            display: block;
+        }
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+        .col {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Gerador de Portaria - DSP</h2>
+    <img src="https://i.imgur.com/eiwjL4h.png" alt="Brasão" class="preview-img">
+
+    <div class="form-section">
+        <div class="form-section-title">Cabeçalho e Emenda</div>
+        
+        <div class="row">
+            <div class="form-group col">
+                <label for="numero_portaria">Número da Portaria:</label>
+                <input type="text" id="numero_portaria" placeholder="Ex: 003">
+            </div>
+            <div class="form-group col">
+                <label for="data_selecionada">Data da Portaria:</label>
+                <input type="date" id="data_selecionada">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="emenda">Texto da Emenda:</label>
+            <textarea id="emenda" rows="3" placeholder="Ex: Dispõe sobre a nomeação de oficiais..."></textarea>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">Corpo do Documento (Artigos)</div>
+
+        <div class="form-group">
+            <label for="cargo_cabecalho">Cargo da Autoridade (Preâmbulo):</label>
+            <input type="text" id="cargo_cabecalho" class="maiusculo" placeholder="Ex: Diretor Geral">
+        </div>
+
+        <div class="form-group">
+            <label for="artigo_lei">Artigo da Legislação:</label>
+            <input type="text" id="artigo_lei" value="Art. 68 da Legislação">
+        </div>
+
+        <div id="container_artigos"></div>
+
+        <button type="button" class="btn-adicionar" onclick="adicionarArtigo()">+ Adicionar Novo Artigo</button>
+
+        <div class="info-automatica">
+            <strong>Nota:</strong> O sistema adicionará automaticamente no final:<br>
+            <em>- Revogam-se disposições em contrário.</em><br>
+            <em>- Esta portaria entra em vigor na data da sua publicação.</em>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section-title">Assinatura e Rodapé</div>
+
+        <div class="form-group">
+            <label for="nome_assinatura">Nome da Autoridade (Assinatura):</label>
+            <input type="text" id="nome_assinatura" class="maiusculo" placeholder="Ex: João Silva">
+            <span class="dica-texto">O cargo será adicionado automaticamente antes do nome com base no preâmbulo.</span>
+        </div>
+
+        <div class="form-group">
+            <label for="local_estado">Estado/Local:</label>
+            <input type="text" id="local_estado" class="capitalizado" placeholder="Ex: Rio de Janeiro">
+            <span class="dica-texto">A data será puxada do calendário que você preencheu lá no topo.</span>
+        </div>
+    </div>
+
+    <button onclick="gerarCodigo()">Gerar Código Fonte (HTML)</button>
+
+    <div class="resultado-container">
+        <label for="resultado">Código para o Fórum (HTML):</label>
+        <textarea id="resultado" rows="12" readonly placeholder="O código HTML formatado aparecerá aqui..."></textarea>
+        <button class="btn-copiar" onclick="copiarCodigo()">Copiar Código</button>
+    </div>
+
+    <script>
+        let contadorArtigos = 0;
+        let idUnicoEditor = 0;
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // Deixa a data de hoje já preenchida no calendário por padrão, mas você pode mudar
+            const hoje = new Date();
+            const ano = hoje.getFullYear();
+            const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+            const dia = String(hoje.getDate()).padStart(2, '0');
+            document.getElementById('data_selecionada').value = `${ano}-${mes}-${dia}`;
+
+            adicionarArtigo();
+        });
+
+        function adicionarArtigo() {
+            idUnicoEditor++;
+            const meuId = `editor_artigo_${idUnicoEditor}`;
+            const container = document.getElementById('container_artigos');
+            
+            const div = document.createElement('div');
+            div.className = 'artigo-item';
+            
+            const label = document.createElement('label');
+            label.className = 'label-artigo';
+            
+            // --- BARRA DE FERRAMENTAS ---
+            const divToolbar = document.createElement('div');
+            divToolbar.className = 'toolbar-formatacao';
+            
+            const btnN = document.createElement('button');
+            btnN.type = 'button'; btnN.className = 'btn-format'; btnN.innerHTML = '<strong>N</strong>'; btnN.title = 'Negrito';
+            btnN.onmousedown = function(e) { e.preventDefault(); document.execCommand('bold', false, null); };
+            
+            const btnI = document.createElement('button');
+            btnI.type = 'button'; btnI.className = 'btn-format'; btnI.innerHTML = '<em>I</em>'; btnI.title = 'Itálico';
+            btnI.onmousedown = function(e) { e.preventDefault(); document.execCommand('italic', false, null); };
+            
+            const btnS = document.createElement('button');
+            btnS.type = 'button'; btnS.className = 'btn-format'; btnS.innerHTML = '<u>S</u>'; btnS.title = 'Sublinhado';
+            btnS.onmousedown = function(e) { e.preventDefault(); document.execCommand('underline', false, null); };
+            
+            divToolbar.appendChild(btnN);
+            divToolbar.appendChild(btnI);
+            divToolbar.appendChild(btnS);
+            
+            // --- CAIXA DE TEXTO VISUAL (ContentEditable) ---
+            const editorDiv = document.createElement('div');
+            editorDiv.className = 'rich-editor input-artigo';
+            editorDiv.contentEditable = "true";
+            editorDiv.id = meuId;
+            
+            const btnRemover = document.createElement('button');
+            btnRemover.type = 'button';
+            btnRemover.className = 'btn-remover';
+            btnRemover.innerText = 'Remover';
+            btnRemover.onclick = function() {
+                container.removeChild(div);
+                reorganizarArtigos();
+            };
+
+            const clearDiv = document.createElement('div');
+            clearDiv.className = 'clear';
+
+            div.appendChild(label);
+            div.appendChild(divToolbar);
+            div.appendChild(editorDiv);
+            div.appendChild(btnRemover);
+            div.appendChild(clearDiv);
+            
+            container.appendChild(div);
+            reorganizarArtigos();
+        }
+
+        function reorganizarArtigos() {
+            const itens = document.querySelectorAll('.artigo-item');
+            itens.forEach((item, index) => {
+                const numeroReal = index + 1;
+                item.querySelector('.label-artigo').innerText = `Texto do Artigo ${numeroReal}:`;
+                item.querySelector('.rich-editor').setAttribute('data-placeholder', `Escreva apenas o conteúdo do artigo (o "Art. ${numeroReal}º" será automático)...`);
+            });
+        }
+
+        function obterSufixoArtigo(numero) {
+            return numero <= 9 ? "º" : "";
+        }
+
+        // Função que converte o Estado para Title Case (Ex: "rio de janeiro" -> "Rio de Janeiro")
+        function formatarEstado(texto) {
+            let palavras = texto.toLowerCase().split(' ');
+            for (let i = 0; i < palavras.length; i++) {
+                let p = palavras[i];
+                // Mantém preposições em minúsculo se estiverem no meio
+                if (p === "de" || p === "da" || p === "do" || p === "das" || p === "dos") {
+                    palavras[i] = p;
+                } else if (p.length > 0) {
+                    palavras[i] = p[0].toUpperCase() + p.substring(1);
+                }
+            }
+            return palavras.join(' ');
+        }
+
+        function gerarCodigo() {
+            // Captura de Dados
+            const numPortaria = document.getElementById('numero_portaria').value;
+            const dataSelecionada = document.getElementById('data_selecionada').value;
+            
+            if(!dataSelecionada) {
+                alert("Por favor, selecione uma data no calendário do topo!");
+                return;
+            }
+
+            // Tratamento da Data selecionada
+            const partesData = dataSelecionada.split('-');
+            const ano = partesData[0];
+            const mesIndex = parseInt(partesData[1], 10) - 1;
+            const dia = partesData[2];
+            
+            const mesesExtenso = [
+                "janeiro", "fevereiro", "março", "abril", "maio", "junho", 
+                "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"
+            ];
+            const mesNome = mesesExtenso[mesIndex];
+
+            // Formatação Topo (MAIÚSCULO) e Rodapé (minúsculo)
+            const portariaDataTopo = `PORTARIA Nº ${numPortaria}, DE ${dia} DE ${mesNome.toUpperCase()} DE ${ano}`;
+            const dataRodapeFinal = `${dia} de ${mesNome} de ${ano}`;
+
+            let emenda = document.getElementById('emenda').value.replace(/\n/g, '<br>');
+            
+            // Pega o cargo e o nome para montar a assinatura
+            const cargoCabecalho = document.getElementById('cargo_cabecalho').value.toUpperCase();
+            const nomeAssinatura = document.getElementById('nome_assinatura').value.toUpperCase();
+            const assinaturaCompleta = cargoCabecalho + " " + nomeAssinatura; 
+            
+            const artigoLei = document.getElementById('artigo_lei').value;
+            
+            // Tratamento do Estado
+            const estadoCru = document.getElementById('local_estado').value;
+            const localEstadoFormatado = formatarEstado(estadoCru);
+
+            // Processar Artigos
+            let artigosHTML = "";
+            const editoresArtigos = document.querySelectorAll('.input-artigo');
+            let numAtual = 1;
+
+            editoresArtigos.forEach((editor) => {
+                if(editor.innerText.trim() !== "") {
+                    let textoFormatado = editor.innerHTML;
+                    artigosHTML += `<strong>Art. ${numAtual}${obterSufixoArtigo(numAtual)}</strong> - ${textoFormatado}<br><br>`;
+                    numAtual++;
+                }
+            });
+
+            // Adicionar Finais Automáticos
+            artigosHTML += `<strong>Art. ${numAtual}${obterSufixoArtigo(numAtual)}</strong> - Revogam-se disposições em contrário.<br><br>`;
+            numAtual++;
+            artigosHTML += `<strong>Art. ${numAtual}${obterSufixoArtigo(numAtual)}</strong> - Esta portaria entra em vigor na data da sua publicação.`;
+
+            // Monta o código final
+            const codigoFinal = `<div style="font-family: Arial, sans-serif; font-size: 14px; line-height: 1.5;">
+<div style="text-align: center;">
+<img src="https://i.imgur.com/eiwjL4h.png" alt="Brasão"><br>
+<strong>DEPARTAMENTO SUPERIOR DE POLÍCIA</strong>
+</div>
+<br>
+<div style="text-align: center; color: #0000ff; text-decoration: underline;">
+<strong>${portariaDataTopo}</strong>
+</div>
+<br>
+<div style="text-align: right; color: #990000;">
+${emenda}
+</div>
+<br>
+<div style="text-align: justify;">
+<strong>O ${cargoCabecalho} DA POLÍCIA DSP,</strong><br>
+no uso da atribuição que lhe confere o ${artigoLei}, considerando as prerrogativas que a ela são concedidas,
+<br><br>
+<strong>Resolve</strong>
+<br><br>
+${artigosHTML}
+</div>
+<br><br>
+<div style="text-align: center;">
+<strong>${assinaturaCompleta}</strong>
+</div>
+<br>
+<div style="text-align: right;">
+<strong>${localEstadoFormatado}, ${dataRodapeFinal}</strong>
+</div>
+</div>`;
+
+            document.getElementById('resultado').value = codigoFinal.trim();
+        }
+
+        function copiarCodigo() {
+            const resultado = document.getElementById('resultado');
+            if (resultado.value === "") {
+                alert("Gere o código primeiro antes de copiar!");
+                return;
+            }
+            resultado.select();
+            resultado.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(resultado.value).then(() => {
+                alert("Código HTML copiado! Cole no modo 'Código-Fonte' (Source) do seu fórum.");
+            }).catch(err => {
+                alert("Erro ao copiar o texto. Selecione manualmente.");
+            });
+        }
+    </script>
+
+</body>
+</html>
